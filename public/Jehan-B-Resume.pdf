@@ -1,0 +1,71 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 607 >>
+stream
+BT
+/F1 24 Tf
+72 760 Td
+(Jehan B) Tj
+/F1 14 Tf
+0 -28 Td
+(AI/ML Engineer) Tj
+/F1 11 Tf
+14 TL
+T*
+T*
+(Education: B.Tech CSE @ SRM Institute of Science and Technology | CGPA: 8.45) Tj
+T*
+(Focus: AI/ML, NLP, Computer Vision) Tj
+T*
+T*
+(Featured Projects:) Tj
+T*
+(JOE \(Job Opportunity Engine\)) Tj
+T*
+(THOL \(Skin Disease Detection\)) Tj
+T*
+(AdaptIQ \(LLM Interview System\)) Tj
+T*
+(Smart Incident Auditor) Tj
+T*
+T*
+(Research:) Tj
+T*
+(FloraAI - ICSSCC 2026 \(Springer\)) Tj
+T*
+(Stock AI - ICCIT 2025 \(IEEE\)) Tj
+T*
+(Health Tech - Book Chapter) Tj
+T*
+(THOL - Under Review) Tj
+T*
+T*
+(Email: hello@jehanb.dev) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+968
+%%EOF

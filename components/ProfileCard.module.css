@@ -1,0 +1,157 @@
+.wrapper {
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  --rotate-x: 0deg;
+  --rotate-y: 0deg;
+  position: relative;
+  width: min(100%, 360px);
+  margin-inline: auto;
+  perspective: 1000px;
+}
+
+.glow {
+  position: absolute;
+  inset: 8% 10%;
+  z-index: 0;
+  border-radius: 2rem;
+  background: radial-gradient(
+    circle at var(--pointer-x) var(--pointer-y),
+    rgba(99, 102, 241, 0.32),
+    transparent 55%
+  );
+  filter: blur(40px);
+  opacity: 0.8;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 540px;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background:
+    linear-gradient(145deg, rgba(96, 73, 110, 0.26) 0%, rgba(17, 24, 39, 0.95) 40%, rgba(13, 27, 42, 0.92) 100%);
+  box-shadow:
+    0 26px 70px rgba(2, 8, 23, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform: rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.active {
+  transition: transform 0.16s ease-out;
+}
+
+.shine {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at var(--pointer-x) var(--pointer-y), rgba(255, 255, 255, 0.18), transparent 38%),
+    linear-gradient(135deg, rgba(34, 211, 238, 0.08), transparent 38%, rgba(99, 102, 241, 0.12));
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.avatarFrame {
+  position: relative;
+  margin: 1.25rem;
+  overflow: hidden;
+  border-radius: 1.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background:
+    radial-gradient(circle at top, rgba(99, 102, 241, 0.18), transparent 46%),
+    rgba(7, 10, 24, 0.92);
+  aspect-ratio: 4 / 5;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.details {
+  padding: 0 1.5rem;
+  text-align: left;
+}
+
+.handle {
+  margin: 0;
+  color: rgba(165, 180, 252, 0.92);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.name {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  color: #fff;
+}
+
+.title {
+  margin: 0.5rem 0 0;
+  color: rgba(226, 232, 240, 0.82);
+  line-height: 1.65;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.5rem;
+  padding: 1rem 1.1rem;
+  border-radius: 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(24px);
+}
+
+.statusLabel {
+  margin: 0;
+  color: rgba(148, 163, 184, 0.85);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.status {
+  margin: 0.4rem 0 0;
+  color: #f8fafc;
+  font-size: 0.92rem;
+}
+
+.contactButton {
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.34), rgba(34, 211, 238, 0.18));
+  color: white;
+  padding: 0.75rem 1rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.contactButton:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.06);
+  border-color: rgba(34, 211, 238, 0.45);
+}
+
+.contactButton:active {
+  transform: scale(0.97);
+}
