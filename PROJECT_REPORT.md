@@ -20,3 +20,5 @@ A single-page personal website. Entry point: `app/page.tsx`. Content: `lib/portf
 - Two lock files: `package-lock.json` and `pnpm-lock.yaml`. Keep the one for the tool you use.
 - Packages that no file imports: `three`, `@types/three`, `@react-three/fiber`, `@react-three/drei`, `postprocessing`, `framer-motion`, `@tsparticles/react`, `@tsparticles/slim`. Remove them with `npm uninstall`, then build.
 - Not used by the page: `Jehan-B-Resume.pdf` (a different CV), `jehan-profile.jpg`, two showcase pictures and the icons.
+
+**Size:** 0.564 GB before and after; 14 files removed.
