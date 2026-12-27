@@ -68,7 +68,6 @@ export const portfolioData = {
   bio:
     "AI/ML engineer with hands-on experience in NLP, computer vision, and full-stack systems. Built multiple AI-driven applications including career intelligence platforms, LLM-based interview systems, and medical vision models. Focused on turning machine learning models into usable, real-world products. Class Representative and Tech Lead of the NTT AI Club.",
   location: "Tiruchirappalli, Tamil Nadu, India",
-  resumeHref: "/Jehan_CV.pdf",
   email: contactEmail,
   phone: "+91-9790180872",
   github: "https://github.com/Jehan26",

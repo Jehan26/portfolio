@@ -5,7 +5,7 @@ Personal portfolio website: one page with About, Education, Experience, Projects
 - `app/`: page, layout and global styles
 - `components/`: page sections and visual effects
 - `lib/portfolio-data.ts`: the text and links shown on the page. Edit this file to update content.
-- `public/`: CV, photo and icons
+- `public/`: photo and icons
 
 ## Run
 

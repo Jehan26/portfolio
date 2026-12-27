@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDownRight, Download, Mail, MapPin, Sparkles } from "lucide-react";
+import { ArrowDownRight, Mail, MapPin, Sparkles } from "lucide-react";
 import { portfolioData } from "@/lib/portfolio-data";
 
 function GithubIcon() {
@@ -76,15 +76,6 @@ export default function HeroSection() {
             >
               View Projects
               <ArrowDownRight className="h-4 w-4" />
-            </a>
-
-            <a
-              href={portfolioData.resumeHref}
-              download
-              className="interactive-button inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white backdrop-blur-xl transition duration-300 hover:border-cyan-300/30 hover:bg-white/10"
-            >
-              <Download className="h-4 w-4" />
-              Download Resume
             </a>
           </div>
 
