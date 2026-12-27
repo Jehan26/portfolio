@@ -4,6 +4,7 @@ import CertificationsSection from "@/components/CertificationsSection";
 import ContactSection from "@/components/ContactSection";
 import EducationSection from "@/components/EducationSection";
 import ExperienceSection from "@/components/ExperienceSection";
+import FreelanceSection from "@/components/FreelanceSection";
 import GlobalEffects from "@/components/GlobalEffects";
 import HeroSection from "@/components/HeroSection";
 import InterestsSection from "@/components/InterestsSection";
@@ -48,6 +49,9 @@ export default function Home() {
           </AnimatedSection>
           <AnimatedSection>
             <CertificationsSection />
+          </AnimatedSection>
+          <AnimatedSection>
+            <FreelanceSection />
           </AnimatedSection>
           <AnimatedSection>
             <ContactSection />

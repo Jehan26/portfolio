@@ -43,7 +43,7 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
         return;
       }
 
-      const section = document.querySelector(href);
+      const section = document.querySelector<HTMLElement>(href);
 
       if (!section) {
         return;

@@ -32,7 +32,7 @@ const socialLinks = [
   },
   {
     label: "Email",
-    href: "mailto:jehan2628@gmail.com",
+    href: `mailto:${portfolioData.email}`,
     icon: Mail,
   },
 ];
@@ -121,7 +121,7 @@ export default function HeroSection() {
               </div>
 
               <div className="rounded-full border border-emerald-300/20 bg-emerald-300/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-100">
-                Open to internships
+                {portfolioData.heroAvailability}
               </div>
             </div>
 

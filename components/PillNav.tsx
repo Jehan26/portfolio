@@ -268,11 +268,11 @@ export default function PillNav({
   };
 
   const cssVars = {
-    ["--base" as const]: baseColor,
-    ["--pill-bg" as const]: pillColor,
-    ["--hover-text" as const]: hoveredPillTextColor,
-    ["--pill-text" as const]: resolvedPillTextColor,
-  };
+    "--base": baseColor,
+    "--pill-bg": pillColor,
+    "--hover-text": hoveredPillTextColor,
+    "--pill-text": resolvedPillTextColor,
+  } as React.CSSProperties;
 
   return (
     <div className={styles.container}>
@@ -345,6 +345,8 @@ export default function PillNav({
         <button
           type="button"
           aria-label="Toggle menu"
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-navigation-menu"
           onClick={toggleMobileMenu}
           ref={hamburgerRef}
           className={`${styles.mobileButton} ${styles.mobileOnly}`.trim()}
@@ -355,6 +357,7 @@ export default function PillNav({
       </nav>
 
       <div
+        id="mobile-navigation-menu"
         ref={mobileMenuRef}
         className={`${styles.mobileMenu} ${styles.mobileOnly}`.trim()}
         style={cssVars}

@@ -34,14 +34,14 @@ const infoCards = [
   },
   {
     label: "LinkedIn",
-    value: "linkedin.com/in/jehan-b-5842a02a6",
+    value: "linkedin.com/in/jehanb26",
     href: portfolioData.linkedin,
     icon: LinkedinIcon,
   },
   {
     label: "Phone",
     value: portfolioData.phone,
-    href: "tel:+919790180872",
+    href: `tel:${portfolioData.phone.replace(/[^+\d]/g, "")}`,
     icon: Phone,
   },
   {
@@ -63,8 +63,7 @@ export default function ContactSection() {
           Let&apos;s build something meaningful
         </h2>
         <p className="max-w-3xl text-base leading-8 text-slate-300">
-          Open to AI/ML opportunities, product engineering work, collaborations,
-          and research conversations.
+          {portfolioData.contactIntro}
         </p>
 
         <div className="interactive-card flex w-full max-w-4xl flex-col items-center rounded-3xl px-6 py-8 text-center backdrop-blur-xl sm:px-10">

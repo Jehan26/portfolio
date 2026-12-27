@@ -8,11 +8,11 @@ export default function PublicationsSection() {
           Publications
         </p>
         <h2 className="font-serif text-4xl font-bold tracking-[-0.05em] text-white sm:text-5xl">
-          Published and submitted research
+          Research papers, book chapter, and patent
         </h2>
         <p className="max-w-3xl text-base leading-8 text-slate-300">
-          A focused view of my publication work across Springer, IEEE, book
-          chapters, and current submissions.
+          A focused view of my research work across conferences, a book
+          chapter, and a patent application.
         </p>
 
         <div className="grid w-full gap-6 md:grid-cols-2">

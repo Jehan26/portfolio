@@ -50,6 +50,13 @@ export type CertificationEntry = {
   detail: string;
 };
 
+export type FreelanceService = {
+  title: string;
+  detail: string;
+};
+
+const contactEmail = "jehan2628@gmail.com";
+
 export const portfolioData = {
   name: "Jehan B",
   initials: "JB",
@@ -59,20 +66,60 @@ export const portfolioData = {
   intro:
     "AI/ML engineer building usable products across NLP, computer vision, and full-stack systems with a focus on real-world deployment.",
   bio:
-    "AI/ML engineer with hands-on experience in NLP, computer vision, and full-stack systems. Built multiple AI-driven applications including career intelligence platforms, LLM-based interview systems, and medical vision models. Focused on turning machine learning models into usable, real-world products.",
+    "AI/ML engineer with hands-on experience in NLP, computer vision, and full-stack systems. Built multiple AI-driven applications including career intelligence platforms, LLM-based interview systems, and medical vision models. Focused on turning machine learning models into usable, real-world products. Class Representative and Tech Lead of the NTT AI Club.",
   location: "Tiruchirappalli, Tamil Nadu, India",
   resumeHref: "/Jehan_CV.pdf",
-  email: "jehan2628@gmail.com",
+  email: contactEmail,
   phone: "+91-9790180872",
   github: "https://github.com/Jehan26",
-  linkedin: "https://www.linkedin.com/in/jehan-b-5842a02a6",
+  linkedin: "https://www.linkedin.com/in/jehanb26/",
   profileImage: "/jehan-profile.jpeg",
   stats: [
     { value: "8+", label: "Internships" },
-    { value: "4", label: "Publications" },
-    { value: "7+", label: "Projects" },
-    { value: "8.45", label: "CGPA" },
+    { value: "3", label: "Papers & Chapters" },
+    { value: "10", label: "Projects" },
+    { value: "8.5", label: "CGPA" },
   ],
+  heroAvailability: "Available for freelance projects and internships",
+  contactIntro:
+    "Open to AI/ML opportunities, product engineering work, collaborations, and research conversations. Open to small fixes and full projects, fixed-price or hourly, for clients in India and worldwide.",
+  freelance: {
+    heading: "Freelance Services",
+    intro:
+      "Have an idea, a manual task or an unfinished app? I build practical AI tools, web apps and automations, from first prototype to working software.",
+    services: [
+      {
+        title: "AI Chatbots & Document Assistants",
+        detail:
+          "Chatbots that answer questions from your own PDFs, documents and business data.",
+      },
+      {
+        title: "Computer Vision & OCR",
+        detail:
+          "Image classification, object detection, and text extraction from scans and photos.",
+      },
+      {
+        title: "Web Apps & Dashboards",
+        detail:
+          "Responsive websites, admin panels and full-stack apps with React, Next.js and FastAPI.",
+      },
+      {
+        title: "Python Automation & Data",
+        detail:
+          "Scripts that clean data, generate reports and remove repetitive manual work.",
+      },
+    ] satisfies readonly FreelanceService[],
+    process:
+      "Share your requirement > Get a clear scope and quote > Review progress > Receive the code and setup guide",
+    primaryCta: {
+      label: "Discuss Your Project",
+      href: `mailto:${contactEmail}?subject=Freelance%20Project%20Inquiry`,
+    },
+    secondaryCta: {
+      label: "Hire Me on Freelancer",
+      href: "https://www.freelancer.in/u/jehan2006",
+    },
+  },
   interests: [
     {
       title: "Applied NLP",
@@ -97,7 +144,7 @@ export const portfolioData = {
     {
       title: "Research Engineering",
       detail:
-        "Bridging experimentation and publication work across Springer, IEEE, and academic research environments.",
+        "Bridging experimentation and publication work across conferences, book chapters, and academic research environments.",
     },
     {
       title: "Intelligent Automation",
@@ -109,7 +156,7 @@ export const portfolioData = {
     institution: "SRM Institute of Science and Technology, Tiruchirappalli",
     degree: "B.Tech in Computer Science and Engineering",
     period: "2023 - 2027",
-    cgpa: "8.45 / 10",
+    cgpa: "8.5 / 10",
     coursework: [
       "Machine Learning",
       "Deep Learning",
@@ -118,6 +165,15 @@ export const portfolioData = {
     ],
   } satisfies EducationEntry,
   experiences: [
+    {
+      title: "Research Intern (Remote)",
+      organization: "CCRI, Asia University, Taiwan",
+      period: "December 2026 - February 2027",
+      bullets: [
+        "Winter International Research Internship at CCRI, Asia University, Taiwan.",
+        "Research on data-poisoning detection in medical image classifiers.",
+      ],
+    },
     {
       title: "OCR-Based Handwritten Text Recognition Intern",
       organization: "National Institute of Technology, Trichy",
@@ -140,7 +196,7 @@ export const portfolioData = {
       ],
     },
     {
-      title: "Generative AI Intern",
+      title: "Data Science Intern",
       organization: "NullClass",
       period: "March 2025 - May 2025",
       bullets: [
@@ -237,8 +293,9 @@ export const portfolioData = {
         "Mobile skin disease detection system built for practical clinical screening in low-resource settings.",
       highlights: [
         "Developed a dermatology AI system using EfficientNet optimized for on-device inference.",
-        "Achieved 91.3% clinical accuracy and 87.6% real-world accuracy.",
+        "Built an offline screening flow for low-resource mobile devices.",
         "Applied CLAHE, normalization, and Grad-CAM explainability for model trust.",
+        "Copyright application filed, December 2026.",
       ],
       github: "https://github.com/Jehan26",
     },
@@ -249,7 +306,7 @@ export const portfolioData = {
         "LLM-based interview simulation platform that adapts questions and scoring based on role and candidate responses.",
       highlights: [
         "Built role-specific adaptive question generation workflows.",
-        "Implemented a RAG pipeline and ML-based evaluation with 85% alignment to human scoring.",
+        "Implemented a RAG pipeline and structured evaluation for role-aware feedback.",
         "Designed competency-based scoring across more than 50 skills.",
       ],
       github: "https://github.com/Jehan26",
@@ -258,7 +315,7 @@ export const portfolioData = {
       title: "Smart Incident Auditor (SIA)",
       stack: ["YOLOv8", "NLP", "Computer Vision", "FastAPI"],
       summary:
-        "Multimodal fraud detection system combining video and textual analysis for faster anomaly review.",
+        "Multimodal fraud detection system, in development, combining video and textual analysis for faster anomaly review.",
       highlights: [
         "Built a multimodal fraud detection system combining visual and text signals.",
         "Implemented YOLOv8 for real-time anomaly detection.",
@@ -267,7 +324,7 @@ export const portfolioData = {
       github: "https://github.com/Jehan26",
     },
     {
-      title: "JOE - Job Opportunity Engine",
+      title: "JEO - Job Opportunity Explore",
       stack: ["NLP", "PPO", "Recommendation Systems", "Python"],
       summary:
         "Job recommendation system using semantic matching, interaction-aware ranking, and skill gap analysis.",
@@ -282,7 +339,7 @@ export const portfolioData = {
       title: "Bharati Pro",
       stack: ["Deep Learning", "OCR", "Computer Vision"],
       summary:
-        "Handwritten notes to digital text converter supporting English and Tamil recognition workflows.",
+        "Handwritten notes to digital text converter, in development, supporting English and Tamil recognition workflows.",
       highlights: [
         "Developed OCR models for handwritten text recognition in English and Tamil.",
         "Built CNN and Transformer-based extraction models.",
@@ -297,7 +354,7 @@ export const portfolioData = {
         "Medicinal plant recognition system with publication-backed validation results and presentation output.",
       highlights: [
         "Developed classification workflows using EfficientNet and ResNet.",
-        "Trained with augmentation and achieved 93% validation accuracy.",
+        "Trained with image augmentation for robust plant leaf recognition.",
         "Presented the work at ICSSCC 2026.",
       ],
       github: "https://github.com/Jehan26",
@@ -314,27 +371,64 @@ export const portfolioData = {
       ],
       github: "https://github.com/Jehan26",
     },
+    {
+      title: "ResQ",
+      stack: ["ESP32-C6", "ADXL345", "GPS", "GSM", "ESP32-CAM"],
+      summary:
+        "Smart ambulance and intelligent emergency response system.",
+      highlights: [
+        "Co-developed accident detection and emergency alert system.",
+        "Implemented SOS, GPS location, and GSM fallback features.",
+        "Added image capture using the ESP32-CAM module.",
+      ],
+      github: "https://github.com/Jehan26",
+    },
+    {
+      title: "Veritas AI",
+      stack: ["Python", "OCR", "RAG"],
+      summary:
+        "Research prototype for document question answering that diagnoses OCR, retrieval and numerical errors, repairs the failing stage, and abstains when evidence is insufficient.",
+      highlights: [
+        "Diagnoses OCR, retrieval, and numerical errors in answers.",
+        "Repairs the failing pipeline stage before answering.",
+        "Abstains when evidence is insufficient. Submitted to SAIQ 2026.",
+      ],
+      github: "https://github.com/Jehan26",
+    },
+    {
+      title: "NXT STOP",
+      stack: ["JavaScript", "Chrome Extension APIs", "Geolocation API"],
+      summary:
+        "Solo-built Chrome extension that alerts travellers about 150 m before their stop, with optional location sharing.",
+      highlights: [
+        "Solo-built Chrome extension for commute stop alerts.",
+        "Alerts travellers 150 m before their stop.",
+        "Includes optional location sharing.",
+      ],
+      github: "https://github.com/Jehan26",
+    },
   ] satisfies readonly ProjectEntry[],
   publications: [
     {
       title: "FloraAI: Medicinal Plant Recognition via Deep Learning",
-      venue: "ICSSCC 2026 (Springer Nature)",
-      status: "Accepted Publication",
+      venue: "ICSSCC 2026, MIT-WPU Pune, 13-14 March 2026",
+      status: "Presented",
     },
     {
-      title: "Self-Evolving AI for Explainable Stock Market Forecasting",
-      venue: "ICCIT 2025 (IEEE)",
+      title: "Self-Evolving AI for Adaptive, Explainable Stock Market Forecasting and Trading in Volatile Environments: A Meta-Reinforcement Learning Approach",
+      venue: "ICCIT 2025, British University Vietnam",
+      status: "Presented",
+    },
+    {
+      title: "Healthcare Tech: Enhancing Wellness and Empowering Individuals through Technology",
+      venue:
+        "Better Living: Holistic Health in the Digital Age, The Dawn Publishers, 2025. ISBN 978-81-946418-9-6",
       status: "Published",
     },
     {
-      title: "Health Tech: Enhancing Wellness and Empowering Individuals through Technology",
-      venue: "Book Chapter",
-      status: "Published",
-    },
-    {
-      title: "THOL: Mobile Classifier for Skin Disease Detection in Low-Resource Settings",
-      venue: "Under Review",
-      status: "Submission in Progress",
+      title: "A System for Emergency Response Management to Mediate Road Traffic Accidents",
+      venue: "Indian Patent Application No. 202541006290, Co-inventor, SRM Institute of Science and Technology, Tiruchirappalli. Filed 25 January 2025, published 31 July 2026.",
+      status: "Application published",
     },
   ] satisfies readonly PublicationEntry[],
   researchExperiences: [
@@ -366,7 +460,7 @@ export const portfolioData = {
     {
       title: "Data Science Job Simulation",
       issuer: "Forage (BCG X)",
-      period: "June 2025",
+      period: "March 2025 - June 2025",
       detail:
         "Completed simulated tasks in data analysis, feature engineering, and model development.",
     },
@@ -383,6 +477,41 @@ export const portfolioData = {
       period: "April 2025 - May 2025",
       detail:
         "Applied machine learning and analytics techniques to real-world datasets focused on green skills.",
+    },
+    {
+      title: "Fortinet Certified Associate in Cybersecurity",
+      issuer: "Fortinet",
+      period: "2024",
+      detail:
+        "Associate-level certification in cybersecurity.",
+    },
+    {
+      title: "Introduction to IoT",
+      issuer: "NPTEL",
+      period: "2025",
+      detail:
+        "Completed the NPTEL course on Internet of Things.",
+    },
+    {
+      title: "Ethical Hacking",
+      issuer: "NPTEL",
+      period: "2025",
+      detail:
+        "Completed the NPTEL course on ethical hacking.",
+    },
+    {
+      title: "Google Cloud Computing Foundations",
+      issuer: "NPTEL",
+      period: "2024",
+      detail:
+        "Completed the NPTEL course on Google Cloud computing foundations.",
+    },
+    {
+      title: "AWS Academy Cloud Foundations",
+      issuer: "AWS Academy",
+      period: "2025",
+      detail:
+        "Completed the AWS Academy Cloud Foundations course.",
     },
   ] satisfies readonly CertificationEntry[],
 } as const;
