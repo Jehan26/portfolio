@@ -72,6 +72,8 @@ export const portfolioData = {
   phone: "+91-9790180872",
   github: "https://github.com/Jehan26",
   linkedin: "https://www.linkedin.com/in/jehanb26/",
+  scholar:
+    "https://scholar.google.com/citations?user=__JFe3sAAAAJ&hl=en",
   profileImage: "/jehan-profile.jpeg",
   stats: [
     { value: "8+", label: "Internships" },

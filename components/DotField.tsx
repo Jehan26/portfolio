@@ -109,6 +109,12 @@ const DotField = memo(function DotField({
     }
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reducedMotion = motionQuery.matches;
+    let isInView = true;
+    let isPageVisible = !document.hidden;
+    let running = false;
+    let speedInterval: ReturnType<typeof setInterval> | null = null;
     let resizeTimer: ReturnType<typeof setTimeout>;
 
     const buildDots = (width: number, height: number) => {
@@ -155,6 +161,10 @@ const DotField = memo(function DotField({
       };
 
       buildDots(width, height);
+
+      if (reducedMotion && !running) {
+        render();
+      }
     };
 
     const resize = () => {
@@ -179,11 +189,9 @@ const DotField = memo(function DotField({
       mouse.prevY = mouse.y;
     };
 
-    const speedInterval = setInterval(updateMouseSpeed, 20);
     let frameCount = 0;
 
-    const tick = () => {
-      frameCount += 1;
+    const render = () => {
       const dots = dotsRef.current;
       const mouse = mouseRef.current;
       const { w, h } = sizeRef.current;
@@ -281,13 +289,82 @@ const DotField = memo(function DotField({
       }
 
       context.fill();
-      rafRef.current = requestAnimationFrame(tick);
+    };
+
+    const tick = () => {
+      rafRef.current = null;
+      frameCount += 1;
+      render();
+
+      if (running) {
+        rafRef.current = requestAnimationFrame(tick);
+      }
+    };
+
+    const stop = () => {
+      running = false;
+
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+
+      if (speedInterval) {
+        clearInterval(speedInterval);
+        speedInterval = null;
+      }
+    };
+
+    const start = () => {
+      if (running || reducedMotion || !isInView || !isPageVisible) {
+        return;
+      }
+
+      running = true;
+      speedInterval = setInterval(updateMouseSpeed, 20);
+
+      if (!rafRef.current) {
+        rafRef.current = requestAnimationFrame(tick);
+      }
+    };
+
+    const updatePlayback = () => {
+      if (reducedMotion) {
+        stop();
+        render();
+        return;
+      }
+
+      if (isInView && isPageVisible) {
+        start();
+      } else {
+        stop();
+      }
     };
 
     doResize();
     window.addEventListener("resize", resize);
     window.addEventListener("mousemove", onMouseMove, { passive: true });
-    rafRef.current = requestAnimationFrame(tick);
+    updatePlayback();
+
+    const observerTarget = canvas.parentElement ?? canvas;
+    const intersectionObserver = new IntersectionObserver((entries) => {
+      isInView = entries[0]?.isIntersecting ?? true;
+      updatePlayback();
+    });
+    intersectionObserver.observe(observerTarget);
+
+    const handleVisibilityChange = () => {
+      isPageVisible = !document.hidden;
+      updatePlayback();
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    const handleMotionChange = (event: MediaQueryListEvent) => {
+      reducedMotion = event.matches;
+      updatePlayback();
+    };
+    motionQuery.addEventListener("change", handleMotionChange);
 
     rebuildRef.current = () => {
       const { w, h } = sizeRef.current;
@@ -295,10 +372,10 @@ const DotField = memo(function DotField({
     };
 
     return () => {
-      if (rafRef.current) {
-        cancelAnimationFrame(rafRef.current);
-      }
-      clearInterval(speedInterval);
+      stop();
+      intersectionObserver.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      motionQuery.removeEventListener("change", handleMotionChange);
       clearTimeout(resizeTimer);
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMouseMove);

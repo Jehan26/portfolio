@@ -77,6 +77,11 @@ export default function ScrollStack({
   const lastTransformsRef = useRef(new Map<number, TransformState>());
   const resizeFrameRef = useRef<number | null>(null);
   const isUpdatingRef = useRef(false);
+  const isPausedRef = useRef(false);
+  const reduceMotionRef = useRef(false);
+  const isInViewRef = useRef(true);
+  const isPageVisibleRef = useRef(true);
+  const startLenisRafRef = useRef<(() => void) | null>(null);
 
   const calculateProgress = useCallback(
     (scrollTop: number, start: number, end: number) => {
@@ -128,7 +133,12 @@ export default function ScrollStack({
   );
 
   const updateCardTransforms = useCallback(() => {
-    if (!cardsRef.current.length || isUpdatingRef.current) {
+    if (
+      !cardsRef.current.length ||
+      isUpdatingRef.current ||
+      isPausedRef.current ||
+      reduceMotionRef.current
+    ) {
       return;
     }
 
@@ -282,11 +292,29 @@ export default function ScrollStack({
     lenis.on("scroll", handleScroll);
 
     const raf = (time: number) => {
+      lenisFrameRef.current = null;
+
+      if (isPausedRef.current || reduceMotionRef.current) {
+        return;
+      }
+
       lenis.raf(time);
       lenisFrameRef.current = window.requestAnimationFrame(raf);
     };
 
-    lenisFrameRef.current = window.requestAnimationFrame(raf);
+    startLenisRafRef.current = () => {
+      if (
+        lenisFrameRef.current ||
+        isPausedRef.current ||
+        reduceMotionRef.current
+      ) {
+        return;
+      }
+
+      lenisFrameRef.current = window.requestAnimationFrame(raf);
+    };
+
+    startLenisRafRef.current();
     lenisRef.current = lenis;
     return lenis;
   }, [handleScroll, useWindowScroll]);
@@ -297,6 +325,10 @@ export default function ScrollStack({
     if (!scroller) {
       return;
     }
+
+    reduceMotionRef.current = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
     const cards = Array.from(
       (useWindowScroll ? document : scroller).querySelectorAll<HTMLElement>(
@@ -357,6 +389,7 @@ export default function ScrollStack({
       }
       window.removeEventListener("resize", handleResize);
       cleanupScroll?.();
+      startLenisRafRef.current = null;
       lenisRef.current?.destroy();
       lenisRef.current = null;
       stackCompletedRef.current = false;
@@ -379,6 +412,69 @@ export default function ScrollStack({
     updateCardTransforms,
     useWindowScroll,
   ]);
+
+  useEffect(() => {
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    reduceMotionRef.current = motionQuery.matches;
+
+    const applyState = () => {
+      isPausedRef.current = !(isInViewRef.current && isPageVisibleRef.current);
+
+      if (!isPausedRef.current && !reduceMotionRef.current) {
+        startLenisRafRef.current?.();
+        queueUpdate();
+      }
+    };
+
+    const clearTransforms = () => {
+      cardsRef.current.forEach((card) => {
+        card.style.transform = "translateZ(0)";
+        card.style.filter = "";
+      });
+      lastTransformsRef.current.clear();
+    };
+
+    const target = scrollerRef.current;
+
+    let intersectionObserver: IntersectionObserver | null = null;
+
+    if (target) {
+      intersectionObserver = new IntersectionObserver((entries) => {
+        isInViewRef.current = entries[0]?.isIntersecting ?? true;
+        applyState();
+      });
+      intersectionObserver.observe(target);
+    }
+
+    const handleVisibilityChange = () => {
+      isPageVisibleRef.current = !document.hidden;
+      applyState();
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    const handleMotionChange = (event: MediaQueryListEvent) => {
+      reduceMotionRef.current = event.matches;
+
+      if (reduceMotionRef.current) {
+        if (lenisFrameRef.current) {
+          window.cancelAnimationFrame(lenisFrameRef.current);
+          lenisFrameRef.current = null;
+        }
+        clearTransforms();
+      }
+
+      applyState();
+    };
+    motionQuery.addEventListener("change", handleMotionChange);
+
+    applyState();
+
+    return () => {
+      intersectionObserver?.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      motionQuery.removeEventListener("change", handleMotionChange);
+    };
+  }, [queueUpdate, useWindowScroll]);
 
   useEffect(() => {
     queueUpdate();

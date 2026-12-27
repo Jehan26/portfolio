@@ -15,10 +15,29 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
+const siteTitle = "Jehan B | AI/ML Engineer & Full Stack Developer";
+const siteDescription =
+  "AI tools, web apps and automation by Jehan B. Available for freelance projects and internships.";
+
 export const metadata: Metadata = {
-  title: "Jehan B | AI/ML Engineer & Full Stack Developer",
-  description:
-    "Portfolio of Jehan B, an AI/ML Engineer & Full Stack Developer building intelligent systems that solve real-world problems.",
+  metadataBase: new URL(
+    process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000"
+  ),
+  title: siteTitle,
+  description: siteDescription,
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    siteName: "Jehan B",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+  },
 };
 
 export default function RootLayout({

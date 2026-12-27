@@ -281,7 +281,12 @@ export default function Galaxy({
     });
 
     const mesh = new Mesh(gl, { geometry, program });
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let animationFrame = 0;
+    let running = false;
+    let isInView = true;
+    let isPageVisible = !document.hidden;
+    let reducedMotion = motionQuery.matches;
 
     const resize = () => {
       const width = Math.max(container.offsetWidth, 1);
@@ -321,9 +326,7 @@ export default function Galaxy({
       targetMouseActive.current = 0;
     };
 
-    const renderFrame = (time: number) => {
-      animationFrame = window.requestAnimationFrame(renderFrame);
-
+    const drawFrame = (time: number) => {
       if (!disableAnimation) {
         program.uniforms.uTime.value = time * 0.001;
         program.uniforms.uStarSpeed.value = (time * 0.001 * starSpeed) / 10;
@@ -344,11 +347,79 @@ export default function Galaxy({
       renderer.render({ scene: mesh });
     };
 
+    const renderFrame = (time: number) => {
+      animationFrame = 0;
+      drawFrame(time);
+
+      if (running) {
+        animationFrame = window.requestAnimationFrame(renderFrame);
+      }
+    };
+
+    const stop = () => {
+      running = false;
+
+      if (animationFrame) {
+        window.cancelAnimationFrame(animationFrame);
+        animationFrame = 0;
+      }
+    };
+
+    const start = () => {
+      if (running) {
+        return;
+      }
+
+      if (reducedMotion) {
+        stop();
+        drawFrame(0);
+        return;
+      }
+
+      running = true;
+
+      if (!animationFrame) {
+        animationFrame = window.requestAnimationFrame(renderFrame);
+      }
+    };
+
+    const updatePlayback = () => {
+      if (reducedMotion) {
+        stop();
+        drawFrame(0);
+        return;
+      }
+
+      if (isInView && isPageVisible) {
+        start();
+      } else {
+        stop();
+      }
+    };
+
     resize();
     gl.canvas.className = styles.canvas;
     container.appendChild(gl.canvas);
-    animationFrame = window.requestAnimationFrame(renderFrame);
+    start();
     window.addEventListener("resize", resize);
+
+    const intersectionObserver = new IntersectionObserver((entries) => {
+      isInView = entries[0]?.isIntersecting ?? true;
+      updatePlayback();
+    });
+    intersectionObserver.observe(container);
+
+    const handleVisibilityChange = () => {
+      isPageVisible = !document.hidden;
+      updatePlayback();
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    const handleMotionChange = (event: MediaQueryListEvent) => {
+      reducedMotion = event.matches;
+      updatePlayback();
+    };
+    motionQuery.addEventListener("change", handleMotionChange);
 
     if (mouseInteraction) {
       window.addEventListener("mousemove", handleMouseMove, { passive: true });
@@ -357,7 +428,10 @@ export default function Galaxy({
     }
 
     return () => {
-      window.cancelAnimationFrame(animationFrame);
+      stop();
+      intersectionObserver.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      motionQuery.removeEventListener("change", handleMotionChange);
       window.removeEventListener("resize", resize);
 
       if (mouseInteraction) {
