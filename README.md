@@ -5,7 +5,7 @@ Personal portfolio website: one page with About, Education, Experience, Projects
 - `app/`: page, layout and global styles
 - `components/`: page sections and visual effects
 - `lib/portfolio-data.ts`: the text and links shown on the page. Edit this file to update content.
-- `public/`: photo and icons
+- `public/`: profile photo
 
 ## Run
 
@@ -15,5 +15,3 @@ npm run dev     # http://localhost:3000
 npm run build   # production build
 npm run lint
 ```
-
-Notes, known limits and removed files are in [PROJECT_REPORT.md](PROJECT_REPORT.md).
